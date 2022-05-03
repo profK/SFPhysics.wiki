@@ -12,7 +12,9 @@ There are three distinct layers of components that make up the SFPhysics system.
 3. The highest level in the physics system is the World.  The world holds the list of all physics bodies currently active and handles movement and collision of those bodies.
 
 ## The SFML Glue.
-In order to provide a uniform positioning system, the SFML drawables are wrapped in centered drawable objects (CenteredCircle, CenteredRectangle,etc) these adapt the SFML drawing primitives to use the same centered coordinate system as the bounds objects. 
+AABBs and BoundingCircles as positioned by setting the screen position of their center, which is their center of mass.  SFML however psoitions objects based on their top left corner.  In order to provide a uniform positioning system, the SFML drawables are wrapped in objects that expose a "setCenter" method for positioning.  This is converted to top left coordinates internally.
+
+The "center" of a CenteredCircle and CenteredRectangle is the pixel at their geometric center.  The center of a Sprite is the pixel at the center of the texture rectangle that is being displayed(it may be the whole texture or only a sub portion.  See SFML docs for more about that.)   The "center" of a CenteredConvexPloygon is currently the local origin (0,0).  This may be changed in the future to a true center of mass. 
 
 A Physics Shape object wraps a centered drawable and a physics body together and keeps the SFML object tracking the location of its bounds.  There are Physics Shape objects for all of the SFML primitive drawables: PhysicsRectangle, PhysicsCircle, PhysicsSprite and PhysicsConvexPolygon.  Physics Shapes are the highest level of the API and what developers are most likely to directly interface with. A Physics Shape is placed in the world by using its PhysicsShape::getBody() method to get a PhysicsBody to submit to the World for processing. A Physics shape is drawn by using its PhysicsShape::getShape() method to retrieve an SFML drawable.
 
